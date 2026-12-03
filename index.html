@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitiayi — Guides, Recipes & Itineraries</title>
+<link rel="icon" type="image/webp" href="images/bitiayi-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---- Design plan ----
+     palette: warm cream paper + near-black ink + one vermillion accent (nod to lacquer-red, kept restrained) + a muted gold for travel/China touches
+     type: Fraunces (warm, slightly quirky serif) for display, Karla (friendly grotesque) for body/UI
+     layout: sticky top nav acting as primary tabs; About/Resources/Recipes/Travel/Contact swap as panels; Resources has a second tier of pill tabs
+  */
+  :root{
+    --cream: #FBF6ED;
+    --paper: #F3E8D7;
+    --ink: #241E19;
+    --ink-soft: #6E6256;
+    --accent: #C1522E;
+    --accent-dark: #9E3E20;
+    --accent-tint: #F3DCCF;
+    --gold: #B5872E;
+    --line: #E6D8C2;
+    --white: #FFFFFF;
+    --radius: 14px;
+    --maxw: 1180px;
+    --shadow: 0 10px 30px -18px rgba(36,30,25,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Karla",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  h1,h2,h3,h4{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:600;
+    margin:0 0 .4em;
+    text-wrap:balance;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0 0 1em;color:var(--ink-soft);}
+  a{color:var(--accent-dark);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  button{font-family:inherit;}
+
+  /* ---------- Header / primary tabs ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(251,246,237,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:var(--maxw);margin:0 auto;padding:12px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:0;}
+  .brand img{height:54px;width:auto;}
+  .main-nav{display:flex;gap:4px;}
+  .nav-link{
+    background:none;border:none;cursor:pointer;
+    font-family:"Karla",sans-serif;font-weight:600;font-size:15px;
+    color:var(--ink-soft);padding:10px 16px;border-radius:999px;
+    transition:background .18s ease,color .18s ease;
+    white-space:nowrap;
+  }
+  .nav-link:hover{color:var(--ink);background:var(--paper);}
+  .nav-link.active{color:var(--white);background:var(--accent);}
+  .menu-toggle{
+    display:none;background:none;border:1px solid var(--line);border-radius:10px;
+    width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;
+  }
+  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{
+    content:"";display:block;width:20px;height:2px;background:var(--ink);position:relative;
+    transition:transform .2s ease;
+  }
+  .menu-toggle span::before{position:absolute;top:-6px;}
+  .menu-toggle span::after{position:absolute;top:6px;}
+
+  @media (max-width:860px){
+    .main-nav{
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;background:var(--cream);
+      border-bottom:1px solid var(--line);
+      padding:8px 28px 16px;gap:2px;
+      display:none;
+    }
+    .main-nav.open{display:flex;}
+    .nav-link{text-align:left;width:100%;}
+    .menu-toggle{display:flex;}
+  }
+
+  /* ---------- Panels ---------- */
+  .panel{display:none;}
+  .panel.active{display:block;animation:fadeIn .5s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  section.block{padding:72px 0;}
+  section.block + section.block{border-top:1px solid var(--line);}
+  .eyebrow{
+    font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;
+    color:var(--accent-dark);margin-bottom:14px;display:block;
+  }
+
+  /* ---------- About ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+    padding:64px 0 56px;
+  }
+  .hero h1{font-size:clamp(34px,4.4vw,56px);}
+  .hero .lede{font-size:19px;max-width:46ch;}
+  .hero-actions{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;
+    border:1.5px solid var(--ink);cursor:pointer;background:none;color:var(--ink);
+    transition:transform .15s ease,background .15s ease,color .15s ease;
+    text-decoration:none;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--white);}
+  .btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);}
+  .hero-art{
+    aspect-ratio:1/1;background:var(--paper);border-radius:28px;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+  }
+  .hero-art img{height:72%;width:auto;}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .pillar-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;cursor:pointer;text-align:left;width:100%;
+    transition:box-shadow .2s ease,transform .2s ease;
+  }
+  .pillar-card:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+  .pillar-card .glyph{font-size:26px;margin-bottom:12px;display:block;}
+  .pillar-card h3{font-size:20px;}
+  .pillar-card span.go{font-weight:700;color:var(--accent-dark);font-size:14px;}
+
+  .about-story{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;}
+  .story-figures{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap;}
+  .story-figures div{min-width:120px;}
+  .story-figures strong{display:block;font-family:"Fraunces",serif;font-size:30px;color:var(--accent-dark);}
+  .story-figures span{font-size:13px;color:var(--ink-soft);}
+  blockquote{
+    font-family:"Fraunces",serif;font-style:italic;font-size:22px;line-height:1.5;
+    color:var(--ink);margin:0;padding-left:22px;border-left:3px solid var(--accent);
+  }
+
+  /* ---------- Resources ---------- */
+  .subtabs{display:flex;gap:10px;margin-bottom:40px;flex-wrap:wrap;}
+  .subtab{
+    background:var(--white);border:1.5px solid var(--line);color:var(--ink-soft);
+    font-weight:700;font-size:14px;padding:10px 20px;border-radius:999px;cursor:pointer;
+    transition:all .18s ease;
+  }
+  .subtab:hover{border-color:var(--accent);}
+  .subtab.active{background:var(--ink);border-color:var(--ink);color:var(--white);}
+  .subpanel{display:none;}
+  .subpanel.active{display:block;animation:fadeIn .4s ease;}
+
+  .product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .product-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;gap:10px;
+  }
+  .product-card .tag{
+    align-self:flex-start;background:var(--accent-tint);color:var(--accent-dark);
+    font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.03em;
+  }
+  .product-card h4{font-size:19px;margin-bottom:0;}
+  .product-card p{font-size:14.5px;margin-bottom:4px;}
+  .product-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;}
+  .price{font-family:"Fraunces",serif;font-weight:600;font-size:20px;}
+  .mini-btn{
+    background:var(--ink);color:var(--white);border:none;border-radius:999px;
+    font-weight:700;font-size:13px;padding:9px 16px;cursor:pointer;text-decoration:none;
+    display:inline-block;
+  }
+  .mini-btn:hover{background:var(--accent-dark);}
+
+  .res-intro{max-width:62ch;margin-bottom:36px;}
+
+  /* ---------- Recipes ---------- */
+  .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px;}
+  .filter-chip{
+    background:var(--paper);border:1px solid var(--line);color:var(--ink);
+    font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:default;
+  }
+  .recipe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .recipe-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .recipe-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .recipe-photo{
+    aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:40px;
+  }
+  .recipe-body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1;}
+  .recipe-body h4{font-size:17px;margin-bottom:0;}
+  .recipe-cn{font-size:13px;color:var(--ink-soft);margin-top:-6px;}
+  .recipe-meta{display:flex;gap:10px;font-size:12px;color:var(--ink-soft);font-weight:600;margin-top:auto;padding-top:8px;}
+  .recipe-meta span{display:flex;align-items:center;gap:4px;}
+
+  /* ---------- Travel ---------- */
+  .travel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .travel-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .travel-banner{
+    padding:30px 26px 22px;color:var(--white);position:relative;
+  }
+  .travel-banner .dur{
+    position:absolute;top:18px;right:18px;background:rgba(255,255,255,0.22);
+    backdrop-filter:blur(3px);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;
+  }
+  .travel-banner h4{color:var(--white);font-size:24px;margin-bottom:4px;}
+  .travel-banner p{color:rgba(255,255,255,0.85);margin-bottom:0;font-size:14px;}
+  .travel-body{padding:22px 26px;}
+  .travel-body ul{margin:0 0 18px;padding-left:18px;color:var(--ink-soft);font-size:14.5px;}
+  .travel-body li{margin-bottom:5px;}
+  .travel-foot{display:flex;align-items:center;justify-content:space-between;}
+
+  /* ---------- Contact ---------- */
+  .contact-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;}
+  .contact-info h2{font-size:34px;}
+  .social-row{display:flex;gap:12px;margin-top:26px;}
+  .social-row a{
+    width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;text-decoration:none;
+    color:var(--ink);font-weight:700;font-size:14px;transition:all .18s ease;
+  }
+  .social-row a:hover{background:var(--ink);color:var(--white);border-color:var(--ink);}
+  form.contact-form{display:flex;flex-direction:column;gap:16px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  label{font-size:13px;font-weight:700;display:block;margin-bottom:6px;color:var(--ink);}
+  input,textarea{
+    width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);
+    background:var(--white);font-family:inherit;font-size:15px;color:var(--ink);
+  }
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+  textarea{resize:vertical;min-height:120px;}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;}
+  .footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+  .footer-inner img{height:34px;width:auto;}
+  .footer-links{display:flex;gap:18px;font-size:14px;}
+  .footer-links button{background:none;border:none;color:var(--ink-soft);cursor:pointer;font-weight:600;}
+  .footer-links button:hover{color:var(--accent-dark);}
+  .footer-note{font-size:13px;color:var(--ink-soft);}
+
+  @media (max-width:860px){
+    .hero,.about-story,.contact-wrap{grid-template-columns:1fr;}
+    .hero{padding-top:36px;}
+    .hero-art{order:-1;max-width:280px;margin:0 auto;}
+    .pillars{grid-template-columns:1fr;}
+    .product-grid,.recipe-grid,.travel-grid{grid-template-columns:1fr 1fr;}
+    .form-row{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    section.block{padding:48px 0;}
+    .product-grid,.travel-grid{grid-template-columns:1fr;}
+    .recipe-grid{grid-template-columns:1fr 1fr;}
+    .footer-inner{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="brand" data-tab="about" aria-label="Bitiayi home">
+      <img src="images/bitiayi-logo.webp" alt="Bitiayi logo">
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <button class="nav-link" data-tab="about">About</button>
+      <button class="nav-link" data-tab="resources">Resources</button>
+      <button class="nav-link" data-tab="recipes">Recipes</button>
+      <button class="nav-link" data-tab="travel">Travel</button>
+      <button class="nav-link" data-tab="contact">Contact</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ABOUT -->
+  <section class="panel" id="about">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Welcome to Bitiayi</span>
+        <h1>Guiding students, feeding the ones you love, and finding your way around China.</h1>
+        <p class="lede">I'm [Your Name] — a former international-school counselor turned recipe developer and slow-travel planner. Bitiayi is where those three lives meet: practical guides for the college-application maze, the Chinese recipes I actually cook on a Tuesday, and the itineraries I wish someone had handed me before my first trip to Chengdu.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-tab="resources">Browse resources</button>
+          <button class="btn" data-tab="contact">Say hello</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="images/bitiayi-logo.webp" alt="">
+      </div>
+    </div>
+
+    <section class="block" style="padding-top:0;border-top:none;">
+      <div class="pillars">
+        <button class="pillar-card" data-tab="resources">
+          <span class="glyph">🎓</span>
+          <h3>Resources</h3>
+          <p>Application guides for students, toolkits for counselors, and classroom-ready materials for teachers in international schools.</p>
+          <span class="go">Explore resources →</span>
+        </button>
+        <button class="pillar-card" data-tab="recipes">
+          <span class="glyph">🥟</span>
+          <h3>Recipes</h3>
+          <p>Home-style Chinese cooking, written the way I'd explain it to a friend standing next to me in the kitchen.</p>
+          <span class="go">See the recipes →</span>
+        </button>
+        <button class="pillar-card" data-tab="travel">
+          <span class="glyph">🧭</span>
+          <h3>Travel</h3>
+          <p>City-by-city and region-by-region itineraries across China, built from routes I've actually walked.</p>
+          <span class="go">Plan a trip →</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="about-story">
+        <div>
+          <span class="eyebrow">My story</span>
+          <h2>From the counselor's office to the cutting board</h2>
+        </div>
+        <div>
+          <p>I spent [X] years as a school counselor at international high schools in [City/Region], sitting across the table from students who were brilliant, anxious, and trying to translate their lives into application forms built for someone else's system. I built the tools in Resources because I kept rebuilding them from scratch every admissions cycle — I figured other counselors, teachers, and families shouldn't have to.</p>
+          <p>Outside the office, I cook the way my family taught me, and I travel slowly, mostly across China, mostly by train. Recipes and Travel grew out of the same instinct as the counseling work: write down the thing clearly enough that someone else can follow it without me standing there.</p>
+          <blockquote>"Good guidance is just someone else's trial and error, written down before you need it."</blockquote>
+          <div class="story-figures">
+            <div><strong>[X]+</strong><span>years in international schools</span></div>
+            <div><strong>[X]</strong><span>countries' admissions systems</span></div>
+            <div><strong>[X]+</strong><span>cities mapped across China</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="panel" id="resources">
+    <section class="block" style="border-top:none;">
+      <span class="eyebrow">Resources</span>
+      <h2>Tools for students, teachers, and counselors navigating international education</h2>
+      <p class="res-intro">Every guide below was built to solve a specific problem I saw again and again in international-school admissions offices and classrooms. Downloadable, editable, and written in plain language — no jargon, no filler.</p>
+
+      <div class="subtabs">
+        <button class="subtab" data-subtab="res-students">For Students</button>
+        <button class="subtab" data-subtab="res-teachers">For Teachers</button>
+        <button class="subtab" data-subtab="res-counselors">For Counselors</button>
+      </div>
+
+      <div class="subpanel" id="res-students">
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="tag">US Applications</span>
+            <h4>The Common App Blueprint</h4>
+            <p>A step-by-step workbook for building a standout Common App essay and activities list, with prompts drawn from real international-student stories.</p>
+            <div class="product-foot"><span class="price">$18</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+          <div class="product-card">
+            <span class="tag">UK Applications</span>
+            <h4>UCAS Personal Statement Toolkit</h4>
+            <p>Templates and worked examples for writing a UCAS personal statement that survives the character limit and still sounds like you.</p>
+            <div class="product-foot"><span class="price">$16</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+          <div class="product-card">
+            <span class="tag">Multi-Country</span>
+            <h4>Beyond the Big Four</h4>
+            <p>A side-by-side comparison of US, UK, Canadian, Hong Kong, and European admissions: deadlines, testing, cost of attendance, and visa basics.</p>
+            <div class="product-foot"><span class="price">$22</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+          <div class="product-card">
+            <span class="tag">Interviews</span>
+            <h4>Interview Ready</h4>
+            <p>A question bank and prep framework covering Oxbridge interviews, US holistic admissions interviews, and HK JUPAS panels.</p>
+            <div class="product-foot"><span class="price">$15</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="res-teachers">
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="tag">Onboarding</span>
+            <h4>International Classroom Starter Kit</h4>
+            <p>Everything I wish new teachers at international schools received in week one: norms, family-communication templates, and a cultural-orientation checklist.</p>
+            <div class="product-foot"><span class="price">$20</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+          <div class="product-card">
+            <span class="tag">Instruction</span>
+            <h4>Differentiation Playbook for Mixed-Language Classrooms</h4>
+            <p>Practical strategies for teaching students across a wide range of English proficiency in the same room, by subject area.</p>
+            <div class="product-foot"><span class="price">$24</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+          <div class="product-card">
+            <span class="tag">Family Communication</span>
+            <h4>Parent-Teacher Conference Scripts</h4>
+            <p>Cross-cultural scripts and translated phrase sheets for conferences where families and teachers don't share a first language.</p>
+            <div class="product-foot"><span class="price">$10</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+          <div class="product-card">
+            <span class="tag">Unit Plan</span>
+            <h4>Chinese New Year Across the Curriculum</h4>
+            <p>A ready-to-teach cross-subject unit plan tying Lunar New Year into literacy, history, and art for grades 3–8.</p>
+            <div class="product-foot"><span class="price">$14</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="res-counselors">
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="tag">Caseload</span>
+            <h4>The Counselor's Caseload Tracker</h4>
+            <p>A Google Sheets system for tracking applications, deadlines, and recommendation requests across an entire senior class.</p>
+            <div class="product-foot"><span class="price">$25</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+          <div class="product-card">
+            <span class="tag">Recommendations</span>
+            <h4>Letter of Recommendation Framework</h4>
+            <p>A structure and question bank for writing distinctive, specific counselor letters quickly during peak season.</p>
+            <div class="product-foot"><span class="price">$14</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+          <div class="product-card">
+            <span class="tag">Events</span>
+            <h4>University Fair Prep Pack</h4>
+            <p>Student handouts, question scripts, and a post-fair follow-up plan for running a college fair that actually leads somewhere.</p>
+            <div class="product-foot"><span class="price">$18</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+          <div class="product-card">
+            <span class="tag">Transitions</span>
+            <h4>Transition Counseling Guide</h4>
+            <p>Supporting students and families through repatriation and reverse culture shock after years abroad.</p>
+            <div class="product-foot"><span class="price">$20</span><a class="mini-btn" href="#contact" data-tab="contact">Get this guide</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- RECIPES -->
+  <section class="panel" id="recipes">
+    <section class="block" style="border-top:none;">
+      <span class="eyebrow">Recipes</span>
+      <h2>Chinese home cooking, written the way I'd explain it in the kitchen</h2>
+      <p class="res-intro">No specialty equipment, no ingredients you can't find. Just the recipes in regular rotation at home, with the shortcuts and substitutions included — not hidden in a comment section.</p>
+      <div class="filter-row">
+        <span class="filter-chip">All</span>
+        <span class="filter-chip">Noodles &amp; Dumplings</span>
+        <span class="filter-chip">Stir-Fry</span>
+        <span class="filter-chip">Braises &amp; Soups</span>
+        <span class="filter-chip">Street Food</span>
+      </div>
+      <div class="recipe-grid">
+        <div class="recipe-card">
+          <div class="recipe-photo" style="background:#F0D9B5;">🍜</div>
+          <div class="recipe-body">
+            <h4>Scallion Oil Noodles</h4>
+            <div class="recipe-cn">葱油拌面</div>
+            <div class="recipe-meta"><span>⏱ 20 min</span><span>● Easy</span></div>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="recipe-photo" style="background:#E7B8A6;">🌶️</div>
+          <div class="recipe-body">
+            <h4>Mapo Tofu</h4>
+            <div class="recipe-cn">麻婆豆腐</div>
+            <div class="recipe-meta"><span>⏱ 30 min</span><span>● Medium</span></div>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="recipe-photo" style="background:#F3E3C7;">🥟</div>
+          <div class="recipe-body">
+            <h4>Soup Dumplings</h4>
+            <div class="recipe-cn">小笼包</div>
+            <div class="recipe-meta"><span>⏱ 2 hr</span><span>● Hard</span></div>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="recipe-photo" style="background:#D8C7A1;">🍢</div>
+          <div class="recipe-body">
+            <h4>Cumin Lamb Stir-Fry</h4>
+            <div class="recipe-cn">孜然羊肉</div>
+            <div class="recipe-meta"><span>⏱ 25 min</span><span>● Medium</span></div>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="recipe-photo" style="background:#CFE0C4;">🥒</div>
+          <div class="recipe-body">
+            <h4>Smashed Cucumber Salad</h4>
+            <div class="recipe-cn">拍黄瓜</div>
+            <div class="recipe-meta"><span>⏱ 10 min</span><span>● Easy</span></div>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="recipe-photo" style="background:#E2B9A0;">🍖</div>
+          <div class="recipe-body">
+            <h4>Red-Braised Pork</h4>
+            <div class="recipe-cn">红烧肉</div>
+            <div class="recipe-meta"><span>⏱ 90 min</span><span>● Medium</span></div>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="recipe-photo" style="background:#F2DFAE;">🫓</div>
+          <div class="recipe-body">
+            <h4>Scallion Pancakes</h4>
+            <div class="recipe-cn">葱油饼</div>
+            <div class="recipe-meta"><span>⏱ 40 min</span><span>● Medium</span></div>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="recipe-photo" style="background:#F2C9A0;">🍳</div>
+          <div class="recipe-body">
+            <h4>Tomato &amp; Egg Stir-Fry</h4>
+            <div class="recipe-cn">番茄炒蛋</div>
+            <div class="recipe-meta"><span>⏱ 15 min</span><span>● Easy</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- TRAVEL -->
+  <section class="panel" id="travel">
+    <section class="block" style="border-top:none;">
+      <span class="eyebrow">Travel</span>
+      <h2>Itineraries across China, built from routes I've actually walked</h2>
+      <p class="res-intro">Each guide includes a day-by-day plan, transit notes, where to eat near each stop, and a rough budget — sold as a downloadable PDF you can use offline.</p>
+      <div class="travel-grid">
+        <div class="travel-card">
+          <div class="travel-banner" style="background:linear-gradient(135deg,#9E3E20,#C1522E);">
+            <span class="dur">4 Days</span>
+            <h4>Beijing: The Imperial Capital</h4>
+            <p>Forbidden City, hutongs &amp; the Great Wall</p>
+          </div>
+          <div class="travel-body">
+            <ul>
+              <li>Hutong neighborhoods worth getting lost in</li>
+              <li>Which section of the Great Wall to pick, and why</li>
+              <li>Peking duck spots locals actually go to</li>
+            </ul>
+            <div class="travel-foot"><span class="price">$9</span><a class="mini-btn" href="#contact" data-tab="contact">Get the guide</a></div>
+          </div>
+        </div>
+        <div class="travel-card">
+          <div class="travel-banner" style="background:linear-gradient(135deg,#8C6A2E,#B5872E);">
+            <span class="dur">3 Days</span>
+            <h4>Shanghai &amp; Water Towns</h4>
+            <p>City skyline plus a Jiangnan day trip</p>
+          </div>
+          <div class="travel-body">
+            <ul>
+              <li>French Concession walking route</li>
+              <li>Zhujiajiao vs. Wuzhen: which water town to choose</li>
+              <li>Best rooftop views without the tourist markup</li>
+            </ul>
+            <div class="travel-foot"><span class="price">$9</span><a class="mini-btn" href="#contact" data-tab="contact">Get the guide</a></div>
+          </div>
+        </div>
+        <div class="travel-card">
+          <div class="travel-banner" style="background:linear-gradient(135deg,#5C7A4A,#86A06B);">
+            <span class="dur">5 Days</span>
+            <h4>Chengdu &amp; Sichuan</h4>
+            <p>Pandas, spice, and mountain towns</p>
+          </div>
+          <div class="travel-body">
+            <ul>
+              <li>Panda base visit without the crowds</li>
+              <li>A Sichuan spice-tolerance guide, dish by dish</li>
+              <li>Side trip to Leshan's Giant Buddha</li>
+            </ul>
+            <div class="travel-foot"><span class="price">$12</span><a class="mini-btn" href="#contact" data-tab="contact">Get the guide</a></div>
+          </div>
+        </div>
+        <div class="travel-card">
+          <div class="travel-banner" style="background:linear-gradient(135deg,#6B4A2E,#A9794D);">
+            <span class="dur">2 Days</span>
+            <h4>Xi'an Weekend</h4>
+            <p>Terracotta Warriors &amp; the old city wall</p>
+          </div>
+          <div class="travel-body">
+            <ul>
+              <li>Terracotta Army: timing it to skip the tour buses</li>
+              <li>Muslim Quarter food crawl, stall by stall</li>
+              <li>Biking the full city wall loop</li>
+            </ul>
+            <div class="travel-foot"><span class="price">$7</span><a class="mini-btn" href="#contact" data-tab="contact">Get the guide</a></div>
+          </div>
+        </div>
+        <div class="travel-card">
+          <div class="travel-banner" style="background:linear-gradient(135deg,#2E6B6A,#4F9B98);">
+            <span class="dur">7 Days</span>
+            <h4>Yunnan: Lijiang to Shangri-La</h4>
+            <p>Old towns, high plateau &amp; Tibetan borderlands</p>
+          </div>
+          <div class="travel-body">
+            <ul>
+              <li>Altitude pacing for the Shangri-La leg</li>
+              <li>Tiger Leaping Gorge: full trek or the easy version</li>
+              <li>Where to stay in Lijiang's old town without the noise</li>
+            </ul>
+            <div class="travel-foot"><span class="price">$16</span><a class="mini-btn" href="#contact" data-tab="contact">Get the guide</a></div>
+          </div>
+        </div>
+        <div class="travel-card">
+          <div class="travel-banner" style="background:linear-gradient(135deg,#2E5C3E,#4E8560);">
+            <span class="dur">4 Days</span>
+            <h4>Guilin &amp; Yangshuo</h4>
+            <p>Karst peaks and the Li River</p>
+          </div>
+          <div class="travel-body">
+            <ul>
+              <li>Li River cruise vs. the bamboo raft route</li>
+              <li>Best sunrise viewpoints over the karst peaks</li>
+              <li>Cycling the countryside around Yangshuo</li>
+            </ul>
+            <div class="travel-foot"><span class="price">$9</span><a class="mini-btn" href="#contact" data-tab="contact">Get the guide</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="panel" id="contact">
+    <section class="block" style="border-top:none;">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <span class="eyebrow">Get in touch</span>
+          <h2>Let's talk</h2>
+          <p>Questions about a guide, a partnership idea, or just want to say the mapo tofu recipe worked? I read every message myself.</p>
+          <p><strong>Email:</strong> <a href="mailto:hello@bitiayi.com">hello@bitiayi.com</a></p>
+          <div class="social-row">
+            <a href="#" aria-label="Instagram" title="Instagram">IG</a>
+            <a href="#" aria-label="Pinterest" title="Pinterest">P</a>
+            <a href="#" aria-label="YouTube" title="YouTube">YT</a>
+            <a href="mailto:hello@bitiayi.com" aria-label="Email" title="Email">@</a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div>
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" type="text" required>
+            </div>
+            <div>
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" required>
+            </div>
+          </div>
+          <div>
+            <label for="cf-subject">Subject</label>
+            <input id="cf-subject" name="subject" type="text" placeholder="What's this about?">
+          </div>
+          <div>
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send message</button>
+        </form>
+      </div>
+    </section>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <img src="images/bitiayi-logo.webp" alt="Bitiayi">
+    <nav class="footer-links">
+      <button data-tab="about">About</button>
+      <button data-tab="resources">Resources</button>
+      <button data-tab="recipes">Recipes</button>
+      <button data-tab="travel">Travel</button>
+      <button data-tab="contact">Contact</button>
+    </nav>
+    <span class="footer-note">© 2026 Bitiayi. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var navButtons = document.querySelectorAll('[data-tab]');
+  var panels = document.querySelectorAll('.panel');
+  var mainNav = document.getElementById('mainNav');
+  var menuToggle = document.getElementById('menuToggle');
+
+  function showTab(name, skipScroll){
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === name); });
+    document.querySelectorAll('.nav-link').forEach(function(l){
+      l.classList.toggle('active', l.getAttribute('data-tab') === name);
+    });
+    if (history.replaceState) history.replaceState(null, '', '#' + name);
+    if (!skipScroll) window.scrollTo({top:0, behavior:'smooth'});
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded','false');
+  }
+
+  navButtons.forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      var tab = btn.getAttribute('data-tab');
+      if (tab) { e.preventDefault(); showTab(tab); }
+    });
+  });
+
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // Resources sub-tabs
+  var subtabs = document.querySelectorAll('.subtab');
+  var subpanels = document.querySelectorAll('.subpanel');
+  function showSubtab(name){
+    subpanels.forEach(function(p){ p.classList.toggle('active', p.id === name); });
+    subtabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-subtab') === name); });
+  }
+  subtabs.forEach(function(t){
+    t.addEventListener('click', function(){ showSubtab(t.getAttribute('data-subtab')); });
+  });
+  showSubtab('res-students');
+
+  // Contact form: no backend wired up yet, so hand off to the user's mail client
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cf-name').value;
+    var email = document.getElementById('cf-email').value;
+    var subject = document.getElementById('cf-subject').value || 'Message from Bitiayi site';
+    var message = document.getElementById('cf-message').value;
+    var body = "From: " + name + " (" + email + ")\n\n" + message;
+    window.location.href = "mailto:hello@bitiayi.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+
+  var startTab = (location.hash || '#about').replace('#','');
+  if (!document.getElementById(startTab)) startTab = 'about';
+  showTab(startTab, true);
+})();
+</script>
+
+</body>
+</html>
